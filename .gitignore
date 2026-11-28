@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Build / coverage (rebuildable)
+dist/
+build/
+out/
+coverage/
+*.tgz
+
+# Environment and local credentials — never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa
+id_ed25519
+
+# User config of this CLI, if someone runs it in the repo by mistake
+.hackerme/
+
+# Logs and editor noise
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+.idea/
+.vscode/
+*.swp
