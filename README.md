@@ -6,15 +6,15 @@
 
 **See your website's security findings from the terminal you already use.**
 
-HackerMe CLI is coming soon. It is a command-line client for [HackerMe](https://hackerme.ai/), the free website security scanner. One command will start a check and show findings in your terminal. It never reads your source code. It does not install a plugin on your site.
+HackerMe CLI is coming soon. It is a command-line client for the [HackerMe free website security scanner](https://hackerme.ai/). One command will start a check and show findings in your terminal. It never reads your source code. It does not install a plugin on your site.
 
 **The scanner is already live.** A quick scan is free up to 3 times a month.
 
-**[Scan your website for free](https://hackerme.ai/)** · [Website security guides](https://security.hackerme.ai/)
+**[Run a free HackerMe security scan](https://hackerme.ai/)** · [Website security guides](https://security.hackerme.ai/)
 
 ## What it does
 
-HackerMe checks your live website from the outside — the way a stranger on the internet would see it. The CLI will bring those results into your terminal.
+HackerMe checks your live website from the outside — the way a stranger on the internet would see it. The CLI will bring those results into your terminal. Need a deeper look at one domain today? Start an [on-demand website vulnerability scan](https://hackerme.ai/manualscan).
 
 Typical findings include:
 
@@ -71,7 +71,7 @@ Planned flags include `--json` for scripts, `--fail-on high` for CI, and `--help
 
 ## Who it is for
 
-**Site owners.** One command will show every domain you care about, and highlight when something has changed. No extra dashboard to remember.
+**Site owners.** One command will show every domain you care about, and highlight when something has changed. No extra dashboard to remember. The CLI is a terminal view of [daily website security monitoring with HackerMe Autopilot](https://hackerme.ai/autopilot).
 
 **Developers.** Keep the check next to the work. Pipe `--json` into the tools you already use. The CLI never opens your repo, so you will be able to run it from any directory.
 
@@ -84,14 +84,14 @@ Planned flags include `--json` for scripts, `--fail-on high` for CI, and `--help
 - **It never touches your source.** No filesystem access to project files, no repository analysis, no pull requests.
 - **Nothing lands on your server.** No WordPress plugin, no agent, no admin credentials.
 - **Outside checks on a live site.** The same model as the HackerMe scanner you can already run in the browser.
-- **Start free today.** You do not have to wait for the CLI. [Scan your website for free](https://hackerme.ai/) — a quick scan is free up to 3 times a month.
+- **Start free today.** You do not have to wait for the CLI. [Run a quick scan in the browser](https://hackerme.ai/) — a quick scan is free up to 3 times a month.
 
 ## Star this repo
 
 If a terminal view of your site's security findings would be useful, star this repository so other site owners can find it. Once the CLI is out, issues and recipes are welcome here: cron, Slack, and CI snippets belong in this repo.
 
 <p align="center">
-  <img src="assets/scanner-hero.png" alt="The HackerMe website security scanner" width="800" />
+  <a href="https://hackerme.ai/"><img src="assets/scanner-hero.png" alt="HackerMe free website security scanner — start a scan at hackerme.ai" width="800" /></a>
 </p>
 
 ## FAQ
@@ -100,7 +100,7 @@ If a terminal view of your site's security findings would be useful, star this r
 No. It only asks HackerMe about the domain you named. It does not read your project files or git history.
 
 **Can I use it now?**
-The CLI is coming soon and is not on npm yet. You can [scan your website for free](https://hackerme.ai/) today. A quick scan is free up to 3 times a month.
+The CLI is coming soon and is not on npm yet. You can run a [free website security scan](https://hackerme.ai/) today. A quick scan is free up to 3 times a month.
 
 **Do I need an API key?**
 No. When the CLI ships, `hackerme init` is designed to start with an email and a domain. Until then, use the scanner in the browser.
@@ -117,11 +117,13 @@ No. The published package will not include one.
 
 ## Security and contributing
 
-- [SECURITY.md](SECURITY.md) — report vulnerabilities by email, not in a public issue.
+- [SECURITY.md](SECURITY.md) — report vulnerabilities by email, not in a public issue. See also [how HackerMe secures its platform](https://hackerme.ai/security).
 - [CONTRIBUTING.md](CONTRIBUTING.md)
 - [NOTICE](NOTICE)
 
 ## Links
 
-- [Scan your website for free](https://hackerme.ai/)
+- [HackerMe](https://hackerme.ai/) — free website security scanner
+- [On-demand website vulnerability scan](https://hackerme.ai/manualscan)
+- [Daily website security monitoring (Autopilot)](https://hackerme.ai/autopilot)
 - [Website security guides](https://security.hackerme.ai/)
