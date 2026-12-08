@@ -1,11 +1,5 @@
 # Security policy
 
-## This project
-
-HackerMe CLI is a command-line client for [HackerMe](https://hackerme.ai/). It is designed to stay external-only: it should never read your source code, never open pull requests, and never write anything except a local config file under your home directory (by design, `~/.hackerme/config.json`).
-
-The tool itself is not published yet, and this repository does not contain the client source. Please still report any sensitive material you find in the repo or in a later published package.
-
 ## Reporting a vulnerability
 
 Please do not open a public issue for a security report.
@@ -15,19 +9,19 @@ Email [hackerme@agurainc.com](mailto:hackerme@agurainc.com) with:
 - a description of the issue
 - steps to reproduce, or the file or path involved
 - the impact, if you know it
+- the `hackerme --version` output
 
-Reports will be acknowledged and followed up. If a published package is involved, please include the version number.
+This address also takes reports about the HackerMe service at https://hackerme.ai/.
 
-## What this tool should never do
+## What counts as a bug in this CLI
 
-If a released version of the CLI does any of the following, treat it as a bug and report it:
+Treat any of these as a security bug and report it privately:
 
-- reads files from your working directory or git repository
-- sends your source, git remotes, or environment variables to HackerMe
-- runs a `postinstall` script
-- writes tokens or passwords to logs or verbose output
-- ships a credential in the package
+- the CLI reads files from your working directory or git repository and sends them anywhere
+- a token, password or API key appears in logs, verbose output or `hackerme status`
+- the package runs a postinstall script or ships a credential
+- the CLI sends credentials to a host other than the API you configured
 
-## Local config
+## Where the CLI keeps secrets
 
-If you already use HackerMe and a local CLI config may have leaked, sign in at [hackerme.ai](https://hackerme.ai/), review your account sessions, and remove the local config file (`rm ~/.hackerme/config.json`) if one exists.
+Session tokens, stored API keys and step-up grants live in `~/.hackerme/credentials.json` (mode 0600). `~/.hackerme/config.json` holds non-secret settings only. `HACKERME_HOME` moves both. See [docs/REFERENCE.md](docs/REFERENCE.md#credentials).

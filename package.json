@@ -1,0 +1,50 @@
+{
+  "name": "hackerme",
+  "version": "0.1.0",
+  "description": "HackerMe CLI - run security scans, manage schedules and billing from your terminal or an AI agent.",
+  "license": "MIT",
+  "author": "AGURA BC LTD",
+  "homepage": "https://hackerme.ai",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hackermeai/hackerme-cli.git"
+  },
+  "bugs": {
+    "url": "https://github.com/hackermeai/hackerme-cli/issues"
+  },
+  "keywords": [
+    "hackerme",
+    "security",
+    "pentest",
+    "vulnerability-scanner",
+    "appsec",
+    "owasp",
+    "cli",
+    "devsecops",
+    "mcp",
+    "ai-agent"
+  ],
+  "main": "dist/index.js",
+  "bin": {
+    "hackerme": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "os": [
+    "linux",
+    "darwin",
+    "win32"
+  ],
+  "dependencies": {
+    "commander": "^12.1.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

@@ -1,23 +1,18 @@
 # Contributing
 
-Thank you for considering a contribution.
+Thanks for wanting to help. What is most useful right now:
 
-This repository is the public home of the HackerMe CLI. The client is coming soon, and this repo is the marketing and documentation home until the tool is published here.
+- **Bug reports** with the output of `hackerme --version`, `node --version`, your operating system and the exact command. `hackerme status` is safe to paste; never paste an API key, a token or a credentials file. Add `--json` output if it helps, with domains you do not want public replaced by example.com.
+- **Feature requests** that say what you are trying to do in a script, a CI job or an agent. Requests we already know about: a `--fail-on <severity>` flag, an environment variable for the API key, SARIF output.
+- **Recipes**: cron, GitHub Actions, GitLab CI and Slack snippets that call `hackerme`. Add them under `docs/recipes/` in a pull request.
+- **Documentation fixes** in `README.md` and `docs/REFERENCE.md`.
 
-The most useful contributions right now are issues: unclear copy, a missing recipe you will want, or a question the README should answer.
+## About code changes
 
-When the client source is published in this repository, please:
+This repository mirrors the code published to npm as `hackerme`. The `dist/` folder is the released build. Please open an issue before sending a pull request that changes `dist/`, so we can agree on the change first; accepted changes are made in Agura's development tree and shipped in the next npm release, and we will credit you in the changelog.
 
-- Keep the tool external-only. Do not add code that reads the user's project files, git remotes, or environment, other than the documented config and flags.
-- Do not add a `postinstall` script.
-- Do not put tokens, passwords, or host-specific credentials in the repo, in fixtures, or in logs.
-- Prefer small pull requests with tests for any change to interpretation or rendering.
-- Run the test suite before opening a pull request (the exact command will be documented once the project is published).
+## Ground rules
 
-## Reporting issues
-
-Open an issue for docs or product feedback. For vulnerabilities, use [SECURITY.md](SECURITY.md) instead of a public issue.
-
-## Code of conduct
-
-Be precise and civil. Security findings and product disagreements are welcome; personal attacks are not.
+- Never include credentials, real customer domains or scan reports in an issue or pull request.
+- Use this tool only on sites you are responsible for.
+- Security reports go to hackerme@agurainc.com, not to public issues. See [SECURITY.md](SECURITY.md).

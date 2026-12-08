@@ -1,62 +1,26 @@
-# HackerMe CLI
-
 <p align="center">
   <img src="assets/logo-wordmark-640x189.png" alt="HackerMe" width="320" />
 </p>
 
+<h1 align="center">HackerMe CLI</h1>
+
+<p align="center"><strong>Website security scans from your terminal, a CI job or an AI agent.</strong><br />
+Outside-in checks on a live site. Nothing to install on your server. The CLI never reads your source code.</p>
+
 <p align="center">
-  <a href="https://www.npmjs.com/package/hackerme"><img src="https://img.shields.io/npm/v/hackerme.svg" alt="npm hackerme" /></a>
+  <a href="https://www.npmjs.com/package/hackerme"><img src="https://img.shields.io/npm/v/hackerme.svg" alt="npm version" /></a>
+  <a href="https://www.npmjs.com/package/hackerme"><img src="https://img.shields.io/node/v/hackerme.svg" alt="node version" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/hackermeai/hackerme-cli.svg" alt="license" /></a>
+  <a href="https://github.com/hackermeai/hackerme-cli/stargazers"><img src="https://img.shields.io/github/stars/hackermeai/hackerme-cli.svg?style=social" alt="GitHub stars" /></a>
 </p>
 
-**See your website's security findings from the terminal you already use.**
-
-HackerMe CLI is now on [npm](https://www.npmjs.com/package/hackerme). It is a command-line client for the [HackerMe free website security scanner](https://hackerme.ai/). It starts scans, reads the findings and manages monitoring from your terminal, a CI job or an AI agent. It never reads your source code. It does not install a plugin on your site.
-
-The official launch is Tuesday, 1 December 2026. You can already install the package today.
-
-**The scanner is already live.** A quick scan is free up to 3 times a month.
-
-**[Run a free HackerMe security scan](https://hackerme.ai/)** · [Website security guides](https://security.hackerme.ai/)
-
-## What it does
-
-HackerMe checks your live website from the outside — the way a stranger on the internet would see it. The CLI brings those results into your terminal. Need a deeper look at one domain today? Start an [on-demand website vulnerability scan](https://hackerme.ai/manualscan).
-
-Typical findings include:
-
-- Missing or weak security headers (Content-Security-Policy, HSTS, and similar)
-- Outdated TLS, or a server version header that should not be public
-- Cookies missing flags such as `SameSite`
-- Exposed files and paths (for example a browsable `.git` directory)
-- Injection and reflected-parameter issues on public pages
-- Login pages left open, and whether customer logins for the domain appear in stolen data
-
-The CLI does not install a plugin on your site, and it does not ask for an admin login, FTP password, or a copy of your repository.
-
-## Install
-
 ```bash
-npm install -g hackerme
+npx hackerme --help
 ```
 
-Or run it once without a global install: `npx hackerme --help`.
+`hackerme` is the command-line client for the [HackerMe free website security scanner](https://hackerme.ai/). Start a scan, wait for it, read the findings, and set up free monitoring for a domain, all without opening a dashboard.
 
-Requires Node 20 or newer. The package page is [npmjs.com/package/hackerme](https://www.npmjs.com/package/hackerme).
-
-## First scan
-
-```bash
-hackerme init                                       # pick an environment
-hackerme login --email you@example.com              # hidden password prompt
-hackerme scan create --target example.com --watch   # asks which tier, then waits
-hackerme scan get <id> --findings                   # the id `scan create` printed
-```
-
-No account yet? `hackerme register` creates one (email verification is required before login). Already have an API key? Pipe it to `hackerme init --api-key-stdin`.
-
-Before your reports are fully useful, verify your domain: `hackerme domain add example.com` gives you a DNS record, and `hackerme domain verify <id>` checks it. High and critical finding detail stays hidden until your phone is verified and you have proven you own the domain.
-
-## Terminal output
+Every command prints a readable screen to a human and a stable JSON envelope to a pipe. Errors carry a machine code, an exit code grouped by kind, and a `next` list of literal commands that move you forward, so a script or an AI agent can recover without parsing prose.
 
 ```text
 ◆ Scan 1042  ● complete
@@ -71,66 +35,115 @@ Next
   › hackerme scan get 1042 --findings   list every finding
 ```
 
-Every command prints a readable screen in a terminal and a stable JSON envelope when piped (`--json` forces it). Run `hackerme <command> --help` for options and examples. The main command groups are `scan`, `domain`, `protection` (free weekly monitoring with `protection free`), `apikey`, `whoami` and `status`.
+*(Example output.)*
 
-You can also [scan your website for free](https://hackerme.ai/) in the browser. No plugin to install.
+## Install
 
-## Who it is for
+```bash
+npm install -g hackerme
+```
 
-**Site owners.** Start scans and check findings without opening a dashboard. The CLI is a terminal view of [daily website security monitoring with HackerMe Autopilot](https://hackerme.ai/autopilot).
+Needs Node 20 or newer. To run it once without installing: `npx hackerme --help`.
 
-**Developers.** Keep the check next to the work. Pipe the JSON output into the tools you already use. The CLI never opens your repo, so you can run it from any directory.
+## First scan in four commands
 
-**Agencies.** Many client domains, one table.
+```bash
+hackerme init                                       # pick an environment
+hackerme login --email you@example.com              # hidden password prompt
+hackerme scan create --target example.com --watch   # asks which tier, then waits
+hackerme scan get <id> --findings                   # the id `scan create` printed
+```
 
-**CI and AI agents.** JSON output, exit codes grouped by kind, and a `next` list of literal commands make it easy to script.
+No account yet? `hackerme register` creates one (email verification is required before login). Already have an API key? `printf %s "$HACKERME_KEY" | hackerme init --api-key-stdin --env production --yes`.
 
-## Why this CLI
+Want something that costs nothing to try? Start free monitoring for a domain:
 
-- **It never touches your source.** No filesystem access to project files, no repository analysis, no pull requests.
-- **Nothing lands on your server.** No WordPress plugin, no agent, no admin credentials.
-- **Outside checks on a live site.** The same model as the HackerMe scanner you can already run in the browser.
-- **Start free today.** The CLI is on npm now, and you can also [run a quick scan in the browser](https://hackerme.ai/) — a quick scan is free up to 3 times a month.
+```bash
+hackerme protection free --domain example.com
+```
+
+You can also run a free scan in the browser at [hackerme.ai](https://hackerme.ai/), no card needed.
+
+## What it checks
+
+HackerMe looks at your live site from the outside, the way a stranger on the internet would. Typical findings:
+
+- Missing or weak security headers (Content-Security-Policy, HSTS and similar)
+- Outdated TLS, or a server version header that should not be public
+- Cookies missing flags such as `SameSite`
+- Exposed files and paths, for example a browsable `.git` directory
+- Injection and reflected-parameter issues on public pages
+- Open login pages, and whether customer logins for the domain appear in stolen data
+
+Six scan tiers, from a fast surface check to a full pentest: `quick`, `standard`, `deep`, `easm`, `agentic`, `pentest`. Run `hackerme scan types` to see what each one does and costs on your account.
+
+## Use it in scripts and CI
+
+```bash
+# JSON on stdout when piped; prompts and progress go to stderr
+hackerme scan get 1042 --findings | jq '.data'
+
+# Exit codes are grouped by kind: 0 ok, 3 not logged in, 5 not enough tokens,
+# 6 rate limited, 7 not found, 8 forbidden, 9 network
+hackerme scan create --target example.com --type quick --watch --json
+```
+
+- `--json` forces the JSON envelope in a terminal; `--human` forces the readable screen.
+- `HACKERME_HOME` moves the config directory (default `~/.hackerme`).
+- The API key is read from stdin only (`--api-key-stdin`), never from a flag or environment variable.
+- `NO_COLOR` and `--no-color` are respected.
+
+## Commands
+
+| Group | Commands |
+|---|---|
+| Setup | `init`, `register`, `login`, `logout` |
+| Scanning | `scan create`, `scan list`, `scan get`, `scan watch`, `scan cancel`, `scan types` |
+| Domains and monitoring | `domain add / verify / list / subdomains / remove`, `protection free / upgrade / list / show / findings / cancel`, `schedules` |
+| Account | `whoami`, `status`, `tokens`, `apikey create / list / revoke`, `phone`, `stepup` |
+| More | `open [page]`, `help [command]` |
+
+Run `hackerme <command> --help` for options and worked examples, or read the [command reference](docs/REFERENCE.md).
+
+## Why people use it
+
+- **It never touches your source.** No project files, no repository analysis, no pull requests.
+- **Nothing lands on your server.** No plugin, no agent, no admin password.
+- **No postinstall script.** The published package does not run code on install.
+- **Built for pipes.** Stable JSON envelope, grouped exit codes, copy-paste next steps.
 
 ## Star this repo
 
-If a terminal view of your site's security findings would be useful, star this repository so other site owners can find it. Issues and recipes are welcome here: cron, Slack, and CI snippets belong in this repo.
-
-<p align="center">
-  <a href="https://hackerme.ai/"><img src="assets/scanner-hero.png" alt="HackerMe free website security scanner — start a scan at hackerme.ai" width="800" /></a>
-</p>
+If a terminal view of your site's security findings is useful to you, a star helps other developers find it. Issues are welcome: cron, Slack and CI recipes belong here.
 
 ## FAQ
 
-**Does this read my code?**
-No. It only asks HackerMe about the domain you named. It does not read your project files or git history.
+**Does it read my code?** No. It sends HackerMe the target you name and reads back findings.
 
-**Can I use it now?**
-Yes. The package is on npm: `npm install -g hackerme` (or `npx hackerme`). Official launch is Tuesday, 1 December 2026. You can also run a [free website security scan](https://hackerme.ai/) today. A quick scan is free up to 3 times a month.
+**Do I need an API key?** No. Sign in with `hackerme login --email`, or pipe in a key if you already have one.
 
-**Do I need an API key?**
-No. You can sign in with `hackerme login --email`, or use an API key if you already have one. You can also use the scanner in the browser.
+**Why are some findings hidden?** High and critical finding detail stays hidden until your phone is verified and your domain is verified with a DNS record (`hackerme domain add example.com`, then `hackerme domain verify <id>`).
 
-**Do I need to install a plugin?**
-No. Checks run from the outside against the live site.
-
-**Will the package run a postinstall script?**
-No. The published package does not include one.
-
-## License
-
-[Apache License 2.0](LICENSE). Copyright 2026 Agura.
-
-## Security and contributing
-
-- [SECURITY.md](SECURITY.md) — report vulnerabilities by email, not in a public issue. See also [how HackerMe secures its platform](https://hackerme.ai/security).
-- [CONTRIBUTING.md](CONTRIBUTING.md)
-- [NOTICE](NOTICE)
+**Does it run a postinstall script?** No.
 
 ## Links
 
-- [HackerMe](https://hackerme.ai/) — free website security scanner
-- [On-demand website vulnerability scan](https://hackerme.ai/manualscan)
-- [Daily website security monitoring (Autopilot)](https://hackerme.ai/autopilot)
+- [HackerMe free website security scanner](https://hackerme.ai/)
 - [Website security guides](https://security.hackerme.ai/)
+- [Command reference](docs/REFERENCE.md)
 - [npm package](https://www.npmjs.com/package/hackerme)
+- [SECURITY.md](SECURITY.md): report vulnerabilities by email, not in a public issue
+
+## About this repository
+
+This repository holds the code published to npm as `hackerme` 0.1.0: the compiled JavaScript in `dist/`, the same files as the npm package. You can check that yourself:
+
+```bash
+npm pack hackerme@0.1.0 && tar xzf hackerme-0.1.0.tgz && diff -r package/dist dist
+```
+
+The CLI only talks to the HackerMe service (https://hackerme.ai by default), so it is useful with a HackerMe account. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to report bugs, request features and share recipes, and [CHANGELOG.md](CHANGELOG.md) for releases.
+
+## Licence
+
+[MIT](LICENSE). Copyright (c) 2026 AGURA BC LTD.
