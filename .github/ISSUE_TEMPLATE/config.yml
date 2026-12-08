@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security problem
+    url: https://github.com/hackermeai/hackerme-cli/blob/main/SECURITY.md
+    about: Please email hackerme@agurainc.com. Do not open a public issue.
+  - name: Account or billing help
+    url: https://hackerme.ai/
+    about: Questions about your HackerMe account are handled on hackerme.ai.
