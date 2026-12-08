@@ -1,0 +1,43 @@
+name: Bug report
+description: Something in the hackerme command line does not work as documented
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not paste API keys, tokens or the contents of `~/.hackerme/credentials.json`. `hackerme status` is safe to paste.
+  - type: input
+    id: version
+    attributes:
+      label: hackerme version
+      description: Output of `hackerme --version`
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Node version and operating system
+      placeholder: "Node 20.x, macOS / Linux / Windows"
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command you ran
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened
+      description: Include the error code and exit code. Replace private domains with example.com.
+      render: text
+    validations:
+      required: true
