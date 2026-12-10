@@ -93,6 +93,31 @@ hackerme scan create --target example.com --type quick --watch --json
 - The API key is read from stdin only (`--api-key-stdin`), never from a flag or environment variable.
 - `NO_COLOR` and `--no-color` are respected.
 
+## Agent skill
+
+This repository includes an agent skill that lets AI agents (Claude Code, Codex, OpenClaw and other tools that support the Agent Skills format) run HackerMe website security scans for you.
+
+```text
+skills/hackerme-website-scan/
+└── SKILL.md
+```
+
+To use it, copy the folder into your agent's skills directory, for example:
+
+```bash
+# Claude Code, personal skills
+mkdir -p ~/.claude/skills
+cp -r skills/hackerme-website-scan ~/.claude/skills/
+
+# Claude Code, one project only
+mkdir -p .claude/skills
+cp -r skills/hackerme-website-scan .claude/skills/
+```
+
+Then ask in plain language: "scan my website example.com", "is my site secure?" or "check the security headers and SSL on example.com". The agent confirms the target with you, runs the HackerMe CLI, and gives you the report link.
+
+Scanning requires a free HackerMe account (no credit card). The skill never asks you to paste a password or API key into the chat; you sign in from your own terminal.
+
 ## Commands
 
 | Group | Commands |
